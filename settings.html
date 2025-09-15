@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Settings - PlanMate</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    :root {
+      --accent-color: #00ffcc;
+      --bg-color: #0f0c29;
+      --text-color: #ffffff;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, var(--bg-color), #302b63, #24243e);
+      color: var(--text-color);
+      padding: 40px 20px;
+      transition: background 0.4s ease, color 0.4s ease;
+      position: relative;
+    }
+
+    .settings-container {
+      max-width: 800px;
+      margin: auto;
+      background: rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(12px);
+      border-radius: 20px;
+      box-shadow: 0 0 25px var(--accent-color);
+      padding: 40px;
+      animation: fadeIn 1s ease-in-out;
+    }
+
+    h2 {
+      text-align: center;
+      color: var(--accent-color);
+      text-shadow: 0 0 12px var(--accent-color);
+      margin-bottom: 30px;
+    }
+
+    .setting {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.05);
+      padding: 15px 20px;
+      margin: 15px 0;
+      border-radius: 12px;
+      transition: 0.3s;
+    }
+
+    .setting:hover {
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    label {
+      font-size: 1.1rem;
+    }
+
+    select, button {
+      padding: 8px 14px;
+      border: none;
+      border-radius: 10px;
+      font-weight: bold;
+      background: var(--accent-color);
+      color: #000;
+      box-shadow: 0 0 12px var(--accent-color);
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    select:hover, button:hover {
+      transform: scale(1.05);
+    }
+
+    .back-btn {
+      display: block;
+      text-align: center;
+      margin: 40px auto 0;
+      text-decoration: none;
+      background: var(--accent-color);
+      padding: 12px 22px;
+      border-radius: 12px;
+      font-weight: bold;
+      color: #000;
+      box-shadow: 0 0 15px var(--accent-color);
+    }
+
+    .modal {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.7);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+    }
+
+    .modal-box {
+      background: #1e1e2e;
+      padding: 30px;
+      border-radius: 16px;
+      box-shadow: 0 0 20px #ff66cc;
+      text-align: center;
+    }
+
+    .modal button {
+      margin: 10px;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Floating bubble animation for mood */
+    .bubble {
+      position: absolute;
+      border-radius: 50%;
+      background: var(--accent-color);
+      opacity: 0.3;
+      animation: float 10s infinite ease-in-out;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0); }
+      50% { transform: translateY(-80px); }
+      100% { transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <div class="settings-container">
+    <h2>⚙️ Settings - Refresh Zone</h2>
+
+    <div class="setting">
+      <label>🌗 Theme Mode</label>
+      <button onclick="toggleTheme()">Toggle</button>
+    </div>
+
+    <div class="setting">
+      <label>🎨 Accent Color</label>
+      <select onchange="changeAccent(this.value)">
+        <option value="#00ffcc">Cyan</option>
+        <option value="#ff66cc">Pink</option>
+        <option value="#66ff66">Green</option>
+        <option value="#ffaa00">Orange</option>
+      </select>
+    </div>
+
+    <div class="setting">
+      <label>🔤 Font Style</label>
+      <select onchange="changeFont(this.value)">
+        <option value="Segoe UI">Segoe UI</option>
+        <option value="Courier New">Courier New</option>
+        <option value="Georgia">Georgia</option>
+        <option value="Poppins">Poppins</option>
+      </select>
+    </div>
+
+    <div class="setting">
+      <label>🎵 Sound Effects</label>
+      <button onclick="toggleSound()">Toggle</button>
+    </div>
+
+    <div class="setting">
+      <label>🧘 Mood Selector</label>
+      <select onchange="setMood(this.value)">
+        <option value="Calm">Calm</option>
+        <option value="Focused">Focused</option>
+        <option value="Energetic">Energetic</option>
+      </select>
+    </div>
+
+    <div class="setting">
+      <label>🧠 Clear Saved Quotes</label>
+      <button onclick="resetQuotes()">Clear</button>
+    </div>
+
+    <div class="setting">
+      <label>🎯 Clear All Goals</label>
+      <button onclick="resetGoals()">Clear</button>
+    </div>
+
+    <div class="setting">
+      <label>🗑️ Reset Profile</label>
+      <button onclick="showModal()">Reset</button>
+    </div>
+
+    <a href="dashboard.html" class="back-btn">⬅️ Back to Dashboard</a>
+  </div>
+
+  <div class="modal" id="confirmModal">
+    <div class="modal-box">
+      <h3>Are you sure you want to reset your profile?</h3>
+      <button onclick="resetProfile()">Yes, Reset</button>
+      <button onclick="closeModal()">Cancel</button>
+    </div>
+  </div>
+
+  <!-- Sound file -->
+  <audio id="beepSound" src="beep.wav" preload="auto"></audio>
+
+  <script>
+    const modal = document.getElementById("confirmModal");
+    const beep = document.getElementById("beepSound");
+
+    function playBeep() {
+      if (localStorage.getItem("sound") === "on") {
+        beep.play();
+      }
+    }
+
+    function toggleTheme() {
+      const current = localStorage.getItem("theme");
+      const newTheme = current === "dark" ? "light" : "dark";
+      localStorage.setItem("theme", newTheme);
+      applyTheme();
+      playBeep();
+    }
+
+    function changeAccent(color) {
+      localStorage.setItem("accent", color);
+      applyPreferences();
+      playBeep();
+    }
+
+    function changeFont(font) {
+      localStorage.setItem("font", font);
+      applyPreferences();
+      playBeep();
+    }
+
+    function toggleSound() {
+      const sound = localStorage.getItem("sound") === "on" ? "off" : "on";
+      localStorage.setItem("sound", sound);
+      alert(`Sound ${sound === "on" ? "enabled" : "disabled"}`);
+      playBeep();
+    }
+
+    function setMood(mood) {
+      localStorage.setItem("mood", mood);
+      alert(`Mood set to ${mood}`);
+      showMoodEffect(mood);
+      playBeep();
+    }
+
+    function resetQuotes() {
+      localStorage.removeItem("savedQuotes");
+      alert("Quotes cleared!");
+      playBeep();
+    }
+
+    function resetGoals() {
+      localStorage.removeItem("goals");
+      alert("All goals cleared!");
+      playBeep();
+    }
+
+    function showModal() {
+      modal.style.display = "flex";
+    }
+
+    function closeModal() {
+      modal.style.display = "none";
+    }
+
+    function resetProfile() {
+      localStorage.removeItem("profileName");
+      localStorage.removeItem("profileBio");
+      localStorage.removeItem("profileEmail");
+      localStorage.removeItem("profilePic");
+      closeModal();
+      alert("Profile reset successfully!");
+      playBeep();
+    }
+
+    function applyPreferences() {
+      const font = localStorage.getItem("font");
+      const accent = localStorage.getItem("accent");
+      if (font) document.body.style.fontFamily = font;
+      if (accent) document.documentElement.style.setProperty("--accent-color", accent);
+    }
+
+    function applyTheme() {
+      const theme = localStorage.getItem("theme");
+      if (theme === "light") {
+        document.documentElement.style.setProperty('--bg-color', '#f0f0f0');
+        document.documentElement.style.setProperty('--text-color', '#111');
+      } else {
+        document.documentElement.style.setProperty('--bg-color', '#0f0c29');
+        document.documentElement.style.setProperty('--text-color', '#fff');
+      }
+    }
+
+    function showMoodEffect(mood) {
+      // Remove old bubbles
+      document.querySelectorAll(".bubble").forEach(b => b.remove());
+      if (mood === "Calm") {
+        for (let i = 0; i < 15; i++) {
+          const bubble = document.createElement("div");
+          bubble.classList.add("bubble");
+          bubble.style.width = `${Math.random() * 20 + 10}px`;
+          bubble.style.height = bubble.style.width;
+          bubble.style.left = `${Math.random() * 100}%`;
+          bubble.style.top = `${Math.random() * 100}%`;
+          bubble.style.animationDuration = `${Math.random() * 10 + 5}s`;
+          document.body.appendChild(bubble);
+        }
+      }
+    }
+
+    window.onload = () => {
+      applyPreferences();
+      applyTheme();
+      const mood = localStorage.getItem("mood");
+      if (mood) showMoodEffect(mood);
+    };
+  </script>
+</body>
+</html>

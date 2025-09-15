@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>PlanMate Smart Search</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+
+    .tabs { text-align: center; margin-bottom: 20px; }
+    .tabs button {
+    padding: 10px 15px;
+    margin: 0 5px;
+    border: none;
+    background: rgba(255,255,255,0.1);
+    color: #0ff;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.3s;
+    }
+    .tabs button.active, .tabs button:hover {
+    background: #ff0066;
+    color: #fff;
+    }
+
+    body {
+    margin: 0;
+    padding: 50px 20px;
+    background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+    font-family: 'Segoe UI', sans-serif;
+    color: #fff;
+    min-height: 100vh;
+    overflow-y: auto;  /* ✅ allows scrolling */
+    }
+
+    .search-container {
+    margin: auto;
+    max-width: 900px;
+    padding-bottom: 50px;
+    text-align: center;
+    width: 90%;
+    max-width: 800px;
+    }
+
+    h1 {
+    color: #00f0ff;
+    text-shadow: 0 0 15px #00f0ff;
+    margin-bottom: 20px;
+    }
+
+    h1 i {
+    color: #00f0ff;
+    margin-right: 10px;
+    text-shadow: 0 0 12px #00f0ff;
+    }
+
+    input[type="text"] {
+    width: 70%;
+    padding: 15px;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    outline: none;
+    background-color: #111;
+    color: #0ff;
+    box-shadow: 0 0 10px #0ff;
+    }
+
+    button {
+    padding: 14px 25px;
+    margin-left: 10px;
+    border: none;
+    border-radius: 8px;
+    background-color: #ff0066;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    box-shadow: 0 0 15px #ff0066;
+    transition: 0.3s ease;
+    }
+
+    button:hover {
+    background-color: #ff4081;
+    box-shadow: 0 0 20px #ff4081;
+    }
+
+    #results {
+    margin-top: 30px;
+    text-align: left;
+    }
+
+    .result-card {
+    background-color: rgba(255, 255, 255, 0.05);
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    box-shadow: 0 0 10px #0ff;
+    }
+
+    .result-card a {
+    color: #00f0ff;
+    font-weight: bold;
+    font-size: 18px;
+    text-decoration: none;
+    }
+
+    .result-card a:hover {
+    text-decoration: underline;
+    }
+
+    .result-snippet {
+    margin-top: 8px;
+    color: #ddd;
+    }
+
+    /* Container for grid-style results */
+    #results.image-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 20px;
+    }
+
+    /* Adjust result-card for images */
+    .result-card img {
+    width: 100%;
+    border-radius: 10px;
+    height: auto;
+    object-fit: cover;
+    }
+
+    .result-card {
+    padding: 10px;
+    background-color: rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+    box-shadow: 0 0 10px #0ff;
+    }
+
+  </style>
+</head>
+<body>
+  <div class="search-container">
+    <h1><i class="fas fa-search"></i> PlanMate Smart Search</h1>
+    <div class="tabs">
+      <button data-tab="web" class="active">Web</button>
+      <button data-tab="images">Images</button>
+      <button data-tab="videos">YouTube</button>
+      <button data-tab="summarize">Summarize</button>
+    </div>
+    <input type="text" id="search-input" placeholder="Search..." />
+    <button onclick="performSearch()">Search</button>
+    <div id="results"></div>
+  </div>
+
+  <script>
+    const apiKey = "AIzaSyCHHdY4OhLbxap_W6Rz6ZjIPn0IPRZQJh4";
+    const cx = "86ac3a527403d4f9f"; // your CSE
+
+    const ytApiKey = "AIzaSyDBJkhCzAh9p_QPLYDib6PWjgUUBjH7IJY"; // 🔁 get this from Google Cloud
+
+    let currentTab = "web";
+    document.querySelectorAll(".tabs button").forEach(btn => {
+    btn.onclick = () => {
+        document.querySelectorAll(".tabs button").forEach(b=>b.classList.remove("active"));
+        btn.classList.add("active");
+        currentTab = btn.getAttribute("data-tab");
+    };
+    });
+
+    async function performSearch() {
+    const q = encodeURIComponent(document.getElementById("search-input").value.trim());
+    const results = document.getElementById("results");
+    if (!q) return;
+
+    results.innerHTML = "<p>Loading...</p>";
+    results.className = currentTab === "images" ? "image-grid" : "";
+
+
+    if (currentTab === "web" || currentTab === "images") {
+        const searchType = currentTab === "images" ? "&searchType=image" : "";
+        const url = `https://www.googleapis.com/customsearch/v1?key=${apiKey}&cx=${cx}&q=${q}${searchType}`;
+
+        try {
+        const data = await fetch(url).then(r => r.json());
+        if (!data.items) return results.innerHTML = "<p>No results.</p>";
+
+        results.innerHTML = data.items.map(item => `
+            <div class="result-card">
+            ${currentTab==="images" 
+                ? `<img src="${item.link}" alt="" style="max-width:200px;">`
+                : `<a href="${item.link}" target="_blank">${item.title}</a>
+                <p>${item.snippet}</p>`
+            }
+            </div>`).join("");
+        } catch {
+        results.innerHTML = "<p>Error fetching results</p>";
+        }
+    }
+
+    else if (currentTab === "videos") {
+        const url = `https://www.googleapis.com/youtube/v3/search?key=${ytApiKey}&q=${q}&part=snippet&type=video&maxResults=8`;
+        try {
+        const data = await fetch(url).then(r => r.json());
+        results.innerHTML = data.items.map(v => `
+            <div class="result-card">
+            <a href="https://www.youtube.com/watch?v=${v.id.videoId}" target="_blank">
+                <img src="${v.snippet.thumbnails.medium.url}">
+                <h3>${v.snippet.title}</h3>
+            </a>
+            <p>${v.snippet.description}</p>
+            </div>`).join("");
+        } catch {
+        results.innerHTML = "<p>Error loading videos</p>";
+        }
+    }
+
+    else if (currentTab === "summarize") {
+        results.innerHTML = "<p>Scanning the web for summary... 🔍</p>";
+        try {
+        // fake AI summary: use web results to summarise
+        const url = `https://www.googleapis.com/customsearch/v1?key=${apiKey}&cx=${cx}&q=${q}&num=3`;
+        const data = await fetch(url).then(r => r.json());
+        const summary = data.items.map(i => i.snippet).join(" ");
+        results.innerHTML = `<div class="result-card"><h3>Summary:</h3><p>${summary}</p></div>`;
+        } catch {
+        results.innerHTML = "<p>❌ Summary failed</p>";
+        }
+    }
+    }
+  </script>
+
+</body>
+</html>

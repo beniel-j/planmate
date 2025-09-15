@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Regain Refresh Zone</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    /* 🌌 Full-Page Glow + Background */
+    body {
+    margin: 0;
+    padding: 20px;
+    background: radial-gradient(circle at top left, #0f0c29, #302b63, #24243e);
+    font-family: 'Segoe UI', sans-serif;
+    color: #dde;
+    min-height: 100vh;
+    overflow-x: hidden;
+    }
+
+    /* 🔮 Header Styling */
+    .header {
+    text-align: center;
+    margin-bottom: 30px;
+    }
+    .header h1 {
+    font-size: 2.5rem;
+    color: #00f0ff;
+    text-shadow: 0 0 12px #00f0ff, 0 0 20px #ff00cc;
+    display: inline-block;
+    }
+    .header p {
+    margin-top: 6px;
+    color: #88c;
+    text-shadow: 0 0 6px #446;
+    }
+
+    /* 🧱 Grid Layout */
+    .grid-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 20px;
+    }
+
+    /* 🎨 Zone Card Style */
+    .zone {
+    background: rgba(20, 20, 30, 0.6);
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 0 15px #00f0ff44;
+    transition: transform 0.3s ease;
+    }
+    .zone:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 0 25px #00f0ff88;
+    }
+
+    /* 🌟 Section Headings */
+    .zone h2 {
+    margin-top: 0;
+    font-size: 1.4rem;
+    color: #ff66aa;
+    text-shadow: 0 0 8px #ff66aa;
+    }
+
+    /* 🧘 Mindfulness Animation */
+    .breathing-animation {
+    width: 100px;
+    height: 100px;
+    margin: 10px auto 20px;
+    border: 4px solid #00f0ff;
+    border-radius: 50%;
+    animation: breathe 4s ease-in-out infinite;
+    }
+    @keyframes breathe {
+    0%, 100% { transform: scale(0.9); opacity: 0.6; }
+    50% { transform: scale(1.1); opacity: 1; }
+    }
+
+    /* 🎵 Lofi Iframe */
+    .zone iframe {
+    border: none;
+    border-radius: 8px;
+    box-shadow: 0 0 12px #ff0066;
+    }
+
+    /* 📖 Daily Affirmations */
+    #affirmations p {
+    font-size: 1.1rem;
+    margin-bottom: 10px;
+    }
+    #affirmations button {
+    padding: 8px 16px;
+    border: none;
+    background: #ff0066;
+    color: white;
+    border-radius: 8px;
+    cursor: pointer;
+    box-shadow: 0 0 8px #ff0066;
+    }
+    #affirmations button:hover {
+    background: #ff4081;
+    }
+
+    /* 🖼️ Visual Relaxer */
+    #visual-relaxer img {
+    width: 100%;
+    max-height: 200px;
+    object-fit: cover;
+    border-radius: 8px;
+    box-shadow: 0 0 12px #00ffcc;
+    }
+    #visual-relaxer button {
+    margin-top: 8px;
+    padding: 6px 12px;
+    background: #00ffcc;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    }
+    #visual-relaxer button:hover {
+    background: #66fff5;
+    }
+
+    /* 🧠 AI Motivator */
+    #ai-motivator p {
+    color: #ccf;
+    font-size: 1.05rem;
+    }
+
+    #ai-motivator button {
+    padding: 8px 16px;
+    background: #00f0ff;
+    border: none;
+    color: #111;
+    border-radius: 8px;
+    cursor: pointer;
+    box-shadow: 0 0 8px #00f0ff;
+    }
+    #ai-motivator button:hover {
+    background: #33ffff;
+    }
+
+    #ai-motivator select,
+    #ai-motivator input[type="text"] {
+    background: #0f0c29;
+    color: #fff;
+    border: 1px solid #00f0ff;
+    padding: 6px 12px;
+    border-radius: 6px;
+    width: 100%;
+    margin: 10px 0;
+    font-size: 1rem;
+    box-shadow: 0 0 6px #00f0ff40;
+    }
+
+    #ai-motivator select:focus,
+    #ai-motivator input:focus {
+    outline: none;
+    border-color: #ff00cc;
+    box-shadow: 0 0 12px #ff00cc;
+    }
+
+    /* 💬 Save Quote Button */
+    #save-quote {
+    background: #ff00cc;
+    color: white;
+    padding: 6px 14px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-top: 8px;
+    box-shadow: 0 0 12px #ff00cc80;
+    transition: background 0.3s ease;
+    }
+    #save-quote:hover {
+    background: #ff3399;
+    }
+
+    /* ⏱️ Pomodoro Timer */
+    #pomodoro {
+    text-align: center;
+    }
+    #timer-display {
+    font-size: 2.2rem;
+    margin: 12px 0;
+    color:#00f0ff;
+    text-shadow: 0 0 8px #00f0ff;
+    }
+    #pomodoro button {
+    padding: 8px 14px;
+    margin: 0 6px;
+    border: none;
+    background: #00f0ff;
+    color: #111;
+    border-radius: 8px;
+    cursor: pointer;
+    box-shadow: 0 0 8px #00f0ff;
+    }
+    #pomodoro button:hover {
+    background: #33ffff;
+    }
+
+    #pomodoro input[type="text"] {
+    background: #0f0c29;
+    color: #fff;
+    border: 1px solid #00f0ff;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 1rem;
+    width: 100%;
+    margin-bottom: 12px;
+    box-shadow: 0 0 6px #ffcc0055;
+    }
+
+    #pomodoro p#session-count {
+    color: #00f0ff;
+    font-weight: bold;
+    margin-top: 10px;
+    }
+
+
+    /* 📚 Ebooks & Quotes */
+    #ebooks ul {
+    list-style: none;
+    padding: 0;
+    }
+    #ebooks li {
+    margin-bottom: 10px;
+    }
+    #ebooks a {
+    color: #00f0ff;
+    text-decoration: none;
+    font-weight: bold;
+    }
+    #ebooks a:hover {
+    text-decoration: underline;
+    }
+
+    .zone {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeUp 0.6s ease forwards;
+    }
+    .zone:nth-child(1) { animation-delay: 0.1s }
+    .zone:nth-child(2) { animation-delay: 0.2s }
+    /* ...and so on up to nth-child(7) */
+
+    @keyframes fadeUp {
+    to { opacity: 1; transform: translateY(0); }
+    }
+
+    .zone:hover {
+    transform: translateY(-6px) scale(1.02);
+    box-shadow: 0 0 30px #00f0ffaa;
+    }
+
+    .sound-btn {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #00ffcc;
+    border: none;
+    border-radius: 50%;
+    padding: 12px;
+    box-shadow: 0 0 12px #00ffcc;
+    cursor: pointer;
+    }
+    .sound-btn.active { background: #ff0066; }
+
+    /* Mobile layout */
+    @media (max-width: 600px) {
+    .grid-container {
+        grid-template-columns: 1fr;
+    }
+    .header h1 {
+        font-size: 2rem;
+    }
+    .zone {
+        padding: 15px;
+    }
+    iframe {
+        height: 150px;
+    }
+    }
+
+    /* ✨ AI Popup */
+
+    #ai-popup {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0.9);
+    background: radial-gradient(circle at top left, #111a3c, #1e0036);
+    padding: 35px 45px;
+    border-radius: 14px;
+    box-shadow: 0 0 25px #00f0ff99, 0 0 40px #ff00cc55;
+    color: #fff;
+    z-index: 9999;
+    transition: all 0.4s ease;
+    opacity: 0;
+    pointer-events: none;
+    font-family: 'Segoe UI', sans-serif;
+    text-align: center;
+    }
+
+    #ai-popup.show {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+    pointer-events: auto;
+    }
+
+    #ai-popup .popup-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    }
+
+    #ai-popup span#ai-emoji {
+    font-size: 3rem;
+    margin-bottom: 12px;
+    animation: bounce 1s infinite;
+    text-shadow: 0 0 15px #fff;
+    }
+
+    #ai-popup p#popup-text {
+    font-size: 1.3rem;
+    margin: 15px 0;
+    color: #ccf;
+    text-shadow: 0 0 8px #00f0ff;
+    }
+
+    #ai-popup button {
+    margin-top: 20px;
+    padding: 10px 20px;
+    border: none;
+    background: #00f0ff;
+    color: #000;
+    border-radius: 10px;
+    cursor: pointer;
+    box-shadow: 0 0 12px #00f0ff;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    }
+
+    #ai-popup button:hover {
+    background: #33ffff;
+    transform: scale(1.05);
+    }
+
+    @keyframes fadeInZoom {
+    from {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.8);
+    }
+    to {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+    }
+    }
+
+    #ai-popup.show {
+    animation: fadeInZoom 0.4s ease-out forwards;
+    }
+
+
+  </style>
+</head>
+<body>
+  <header class="header">
+    <h1><i class="fas fa-seedling"></i> Regain Refresh Zone</h1>
+    <p>Recharge your mind. Reignite your energy.</p>
+  </header>
+
+  <section class="grid-container">
+
+    <!-- 🧘‍♂️ Mindfulness Zone -->
+    <div class="zone" id="mindfulness-zone">
+      <h2>🧘‍♂️ Mindfulness Zone</h2>
+      <div class="breathing-animation"></div>
+      <p id="calm-quote">"You are exactly where you need to be."</p>
+    </div>
+
+    <!-- 🎵 Lofi Vibes -->
+    <div class="zone" id="lofi-vibes">
+      <h2>🎵 Lofi Vibes</h2>
+      <iframe width="100%" height="170" src="https://www.youtube.com/embed/jfKfPfyJRdk?autoplay=0" 
+        title="Lofi" frameborder="0" allowfullscreen></iframe>
+    </div>
+
+    <!-- 📖 Daily Affirmations -->
+    <div class="zone" id="affirmations">
+      <h2>📖 Daily Affirmations</h2>
+      <p id="affirmation-text">"I am confident, calm, and capable."</p>
+      <button onclick="loadAffirmation()">🔁 Refresh</button>
+    </div>
+
+    <!-- 🖼️ Visual Relaxer -->
+    <div class="zone" id="visual-relaxer">
+      <h2>🖼️ Visual Relaxer</h2>
+      <img id="relax-image" src="https://source.unsplash.com/800x400/?mountains,sky" alt="Relaxing Image" />
+      <button onclick="nextRelaxImage()">Next</button>
+    </div>
+
+    <!-- 🧠 AI Motivator -->
+    <div class="zone" id="ai-motivator">
+    <h2>🧠 AI Motivator</h2>
+    <p id="motivation-text">"You’ve got this!"</p>
+    <label for="category" style="margin-bottom:8px;">Choose Your Mood:</label>
+    <select id="motivation-category">
+        <option value="focus">🎯 Focus</option>
+        <option value="anxiety">🧘 Calm</option>
+        <option value="productivity">⚡ Productivity</option>
+        <option value="general">💬 General</option>
+    </select>
+    <button id="ai-motivate" onclick="getMotivation()">🚀 Motivate Me</button>
+    <!-- New: Save Quote Button -->
+    <button id="save-quote" style="margin-top:10px;">💾 Save Quote</button>
+
+    <!-- New: Mini Challenge -->
+    <p id="daily-challenge" style="margin-top:15px;font-style:italic;color:#99f;">🔥 Daily Challenge: Take a 5-minute walk with no phone.</p>
+    </div>
+
+    <!-- ⏱️ Pomodoro Timer -->
+    <div class="zone" id="pomodoro">
+        <h2>⏱️ Pomodoro Timer</h2>
+        <!-- Inside Pomodoro Box -->
+        <input type="text" id="task-input" placeholder="📝 What's your current task?" style="margin-bottom:10px;padding:5px;border-radius:6px;"/>
+
+        <div id="timer-display">25:00</div>
+        <button onclick="startTimer()">▶️ Start</button>
+        <button onclick="resetTimer()">🔁 Reset</button>
+
+        <!-- New: Session Counter -->
+        <p id="session-count" style="margin-top:10px;">📊 Sessions Completed: <span id="session-num">0</span></p>
+
+    </div>
+
+    <!-- 📚 eBooks & Quotes -->
+    <div class="zone" id="ebooks">
+      <h2>📚 Ebooks & Quotes</h2>
+      <ul>
+        <li><a href="https://archive.org/details/atomic-habits-by-james-clear.pdf/mode/2up?view=theater" target="_blank">📘 Atomic Habits - PDF</a></li>
+        <li><a href="https://archive.org/details/the-secret-rhonda-byrne/mode/2up?view=theater" target="_blank">📗 The Secret - PDF</a></li>
+        <li><a href="https://archive.org/details/ikigai-the-japanese-secret-to-a-long-and-happy-life-by-hector-garcia-and-francesc-miralles-2016-2003/mode/2up?view=theater" target="_blank">📘 Ikigai - PDF</a></li>
+        <li><a href="https://www.goodreads.com/quotes/tag/motivational" target="_blank">💬 Motivational Quote: “Believe in your infinite potential.”</a></li>
+      </ul>
+    </div>
+  </section>
+
+<audio id="bg-sound" loop>
+  <source src="./assets/sounds/Lovely-Long-Version-chosic.com_.mp3" type="audio/mp3">
+</audio>
+
+<button id="toggle-sound" class="sound-btn">
+  <i class="fas fa-volume-up"></i>
+</button>
+
+<!-- 🧠 AI Motivator Popup -->
+<div id="ai-popup" class="popup">
+  <div class="popup-content">
+    <span class="close-btn" onclick="closePopup()">&times;</span>
+    <div class="emoji" id="ai-emoji">🚀</div>
+    <p id="popup-text">AI Coach says: "You got this!"</p>
+    <button onclick="closePopup()">🆗 Got it</button>
+  </div>
+</div>
+
+
+
+  <script src="refresh.js"></script>
+</body>
+</html>

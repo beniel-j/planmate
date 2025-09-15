@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>PlanMate | Notes</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    /* Base setup */
+    body {
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(135deg, #00224D, #5D0E41);
+    font-family: 'Segoe UI', sans-serif;
+    color: #fff;
+    height: 100vh;
+    display: flex;
+    }
+
+    .notes-wrapper {
+    display: flex;
+    width: 100%;
+    height: 100vh;
+    }
+
+    /* Sidebar */
+    .sidebar {
+    width: 250px;
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(12px);
+    border-right: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 30px 20px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.4);
+    }
+
+    .sidebar h2 {
+    font-size: 20px;
+    color: #FF204E;
+    text-shadow: 0 0 8px #FF204E88;
+    margin-bottom: 20px;
+    }
+
+    .sidebar button {
+    width: 100%;
+    padding: 10px;
+    background: linear-gradient(135deg, #FF204E, #A0153E);
+    border: none;
+    color: #fff;
+    font-weight: bold;
+    border-radius: 10px;
+    cursor: pointer;
+    margin-bottom: 20px;
+    box-shadow: 0 0 10px #FF204E55;
+    transition: 0.3s ease;
+    }
+
+    .sidebar button:hover {
+    box-shadow: 0 0 15px #FF204EBB;
+    transform: translateY(-2px);
+    }
+
+    .categories h4 {
+    margin-bottom: 10px;
+    font-size: 14px;
+    color: #ff9aa2;
+    }
+
+    #category-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    }
+
+    #category-list li {
+    padding: 8px 12px;
+    background: rgba(255, 255, 255, 0.08);
+    margin-bottom: 6px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s ease;
+    }
+
+    #category-list li.active,
+    #category-list li:hover {
+    background: #FF204E;
+    color: white;
+    font-weight: bold;
+    box-shadow: 0 0 10px #FF204E88;
+    }
+
+    /* Main Content */
+    .main-content {
+    flex: 1;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    }
+
+    /* Topbar */
+    .topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    }
+
+    #search {
+    padding: 10px 15px;
+    width: 250px;
+    background: rgba(255, 255, 255, 0.07);
+    border: none;
+    border-radius: 8px;
+    color: white;
+    outline: none;
+    }
+
+    #save-status {
+    font-size: 14px;
+    color: #FF204E;
+    font-weight: bold;
+    text-shadow: 0 0 10px #FF204E55;
+    }
+
+    /* Toolbar */
+    .editor-toolbar {
+    display: flex;
+    gap: 10px;
+    }
+
+    .editor-toolbar button {
+    background: rgba(255, 255, 255, 0.08);
+    border: none;
+    color: #fff;
+    font-size: 16px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.2s ease;
+    }
+
+    .editor-toolbar button:hover {
+    background: #FF204E;
+    box-shadow: 0 0 10px #FF204E88;
+    }
+
+    /* Editor */
+    .note-editor {
+    background: rgba(255, 255, 255, 0.07);
+    flex: 1;
+    padding: 20px;
+    border-radius: 12px;
+    outline: none;
+    font-size: 16px;
+    line-height: 1.6;
+    min-height: 250px;
+    box-shadow: inset 0 0 6px #00000044;
+    color: white;
+    }
+
+    /* Saved Notes */
+    .saved-notes {
+    margin-top: 20px;
+    }
+
+    .saved-notes h4 {
+    color: #FF204E;
+    margin-bottom: 10px;
+    text-shadow: 0 0 6px #FF204E88;
+    }
+
+    #notes-list {
+    list-style: none;
+    padding: 0;
+    }
+
+    #notes-list li {
+    padding: 10px;
+    margin-bottom: 8px;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+    }
+
+    #notes-list li:hover {
+    background: #FF204E;
+    color: white;
+    font-weight: bold;
+    box-shadow: 0 0 12px #FF204E88;
+    }
+
+    #notes-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    }
+
+    .delete-btn {
+    background: transparent;
+    border: none;
+    color: #ff204e;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.2s;
+    }
+
+    .delete-btn:hover {
+    color: white;
+    }
+
+    #filename {
+  padding: 8px;
+  border-radius: 6px;
+  border: none;
+  outline: none;
+  width: 180px;
+  background: rgba(255,255,255,0.07);
+  color: white;
+  margin-left: 10px;
+  font-size: 13px;
+}
+
+/* Toggle Switch Styling */
+.autosave-toggle {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.autosave-label {
+  font-size: 14px;
+  font-weight: bold;
+  color: #FF204E;
+  text-shadow: 0 0 8px #FF204E88;
+}
+
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 50px;
+  height: 26px;
+}
+
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  background-color: #ccc;
+  border-radius: 50px;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  transition: 0.4s;
+}
+
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 20px;
+  width: 20px;
+  left: 4px;
+  bottom: 3px;
+  background-color: white;
+  border-radius: 50%;
+  transition: 0.4s;
+}
+
+input:checked + .slider {
+  background-color: #FF204E;
+}
+
+input:checked + .slider:before {
+  transform: translateX(24px);
+}
+
+  </style>
+</head>
+<body>
+
+  <div class="notes-wrapper">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <h2><i class="fas fa-book"></i> PlanMate Notes</h2>
+      <button id="new-note"><i class="fas fa-plus"></i> New Note</button>
+      <div class="categories">
+        <h4>Folders</h4>
+        <ul id="category-list">
+          <li class="active">All Notes</li>
+          <li>Study</li>
+          <li>Work</li>
+          <li>Personal</li>
+        </ul>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Topbar -->
+      <div class="topbar">
+        <input type="text" id="search" placeholder="🔍 Search notes...">
+        <div class="autosave-toggle">
+          <span class="autosave-label">Auto Save</span>
+          <label class="switch">
+            <input type="checkbox" id="autosave-checkbox" checked />
+            <span class="slider"></span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Editor Area -->
+      <div class="editor-toolbar">
+        <button onclick="execCmd('bold')"><i class="fas fa-bold"></i></button>
+        <button onclick="execCmd('italic')"><i class="fas fa-italic"></i></button>
+        <button onclick="execCmd('underline')"><i class="fas fa-underline"></i></button>
+        <button onclick="execCmd('insertUnorderedList')"><i class="fas fa-list-ul"></i></button>
+        <button onclick="execCmd('insertOrderedList')"><i class="fas fa-list-ol"></i></button>
+        <button onclick="execCmd('formatBlock', 'h2')"><i class="fas fa-heading"></i></button>
+        <input type="text" id="filename" placeholder="Note name..." />
+        <button id="saveToFirebase"><i class="fas fa-cloud-upload-alt"></i> Save to Cloud</button>
+        <button onclick="downloadNote()"><i class="fas fa-download"></i></button>
+      </div>
+
+      <!-- Content Editable Area -->
+      <div class="note-editor" id="note-editor" contenteditable="true">
+        Start writing your note here...
+      </div>
+
+      <!-- Saved Notes -->
+      <div class="saved-notes">
+        <h4><i class="fas fa-folder-open"></i> Your Notes</h4>
+        <ul id="notes-list">
+          <!-- Notes will be listed dynamically -->
+        </ul>
+      </div>
+    </main>
+  </div>
+
+  <script type="module" src="notes.js"></script>
+</body>
+</html>

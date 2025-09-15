@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>PlanMate | Pomodoro</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    /* Base setup */
+    body {
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(135deg, #00224D, #5D0E41);
+    font-family: 'Segoe UI', sans-serif;
+    color: #fff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    }
+
+    .pomodoro-container {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 40px;
+    border-radius: 20px;
+    text-align: center;
+    width: 350px;
+    box-shadow: 0 0 25px rgba(0, 0, 0, 0.4);
+    }
+
+    /* Title */
+    .pomodoro-container h1 {
+    font-size: 24px;
+    color: #FF204E;
+    text-shadow: 0 0 12px #FF204E80;
+    margin-bottom: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    }
+
+    /* Circular Timer */
+    .timer-circle {
+    position: relative;
+    width: 200px;
+    height: 200px;
+    margin: 0 auto 30px;
+    }
+
+    svg {
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);
+    }
+
+    svg circle {
+    fill: none;
+    stroke-width: 10;
+    stroke: #ffffff20;
+    }
+
+    #progress {
+    stroke: url(#gradient);
+    stroke-dasharray: 565.48;
+    stroke-dashoffset: 0;
+    stroke-linecap: round;
+    transition: stroke-dashoffset 1s linear;
+    filter: drop-shadow(0 0 6px #ff204eaa);
+    }
+
+    .timer-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 32px;
+    font-weight: bold;
+    color: #fff;
+    text-shadow: 0 0 8px #FF204EAA;
+    }
+
+    /* Controls */
+    .controls {
+    display: flex;
+    justify-content: space-around;
+    margin: 20px 0;
+    }
+
+    .controls button {
+    background: linear-gradient(135deg, #FF204E, #A0153E);
+    border: none;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 12px #FF204E88;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    }
+
+    .controls button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 20px #FF204EBB;
+    }
+
+    /* Settings */
+    .settings {
+    display: flex;
+    justify-content: space-between;
+    margin: 25px 0;
+    font-size: 14px;
+    gap: 15px;
+    }
+
+    .settings input {
+    width: 60px;
+    padding: 6px;
+    border: none;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+    text-align: center;
+    outline: none;
+    }
+
+    /* Session Info */
+    .session-info p {
+    font-size: 14px;
+    color: #ffcdd2;
+    margin-top: 10px;
+    }
+
+    .custom-sound {
+    margin-top: 20px;
+    font-size: 14px;
+    color: #ccc;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    }
+
+  </style>
+</head>
+<body>
+
+  <div class="pomodoro-container">
+    <h1><i class="fas fa-stopwatch"></i> PlanMate Pomodoro</h1>
+
+    <!-- Circular Timer -->
+    <div class="timer-circle">
+        <svg>
+            <circle cx="100" cy="100" r="90"></circle>
+            <circle cx="100" cy="100" r="90" id="progress"></circle>
+        </svg>
+        <div class="timer-text" id="time-display">25:00</div>
+    </div>
+
+    <!-- Control Buttons -->
+    <div class="controls">
+        <button id="start-btn"><i class="fas fa-play"></i> Start</button>
+        <button id="pause-btn"><i class="fas fa-pause"></i> Pause</button>
+        <button id="reset-btn"><i class="fas fa-rotate-left"></i> Reset</button>
+    </div>
+
+    <!-- Settings -->
+    <div class="settings">
+        <label>Work (mins): <input type="number" id="work-duration" value="25" min="1" /></label>
+        <label>Break (mins): <input type="number" id="break-duration" value="5" min="1" /></label>
+    </div>
+
+    <!-- Session Count -->
+    <div class="session-info">
+        <p><i class="fas fa-fire"></i> Sessions Completed: <span id="session-count">0</span></p>
+    </div>
+    </div>
+    <defs>
+    <linearGradient id="gradient" x1="1" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#FF204E" />
+        <stop offset="100%" stop-color="#A0153E" />
+    </linearGradient>
+    </defs>
+  <audio id="beepSound" src="./assets/sounds/click-tap-computer-mouse-352734.mp3" preload="auto"></audio>
+  <script src="pomodora.js"></script>
+</body>
+</html>

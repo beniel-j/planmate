@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>PlanMate | To-Do List</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background-color: #00224D;
+    color: #fff;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 50px 20px;
+    }
+
+    .todo-container {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    padding: 40px;
+    border-radius: 20px;
+    width: 100%;
+    max-width: 600px;
+    box-shadow: 0 0 30px rgba(0, 0, 0, 0.5);
+    }
+
+    .todo-container h1 {
+    font-size: 28px;
+    color: #ff204e;
+    text-shadow: 0 0 10px #ff204e88;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    }
+
+    .todo-input-area {
+    display: flex;
+    margin-bottom: 20px;
+    }
+
+    #todo-input {
+    flex: 1;
+    padding: 12px 16px;
+    border: none;
+    border-radius: 12px 0 0 12px;
+    font-size: 16px;
+    outline: none;
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+    }
+
+    #add-btn {
+    background: #ff204e;
+    color: white;
+    border: none;
+    padding: 12px 16px;
+    font-size: 18px;
+    cursor: pointer;
+    border-radius: 0 12px 12px 0;
+    transition: all 0.3s ease;
+    }
+
+    #add-btn:hover {
+    background: #a0153e;
+    box-shadow: 0 0 12px #ff204e99;
+    }
+
+    .todo-filters {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+    }
+
+    .filter {
+    background: transparent;
+    border: 1px solid #ff204e;
+    color: #ff204e;
+    padding: 8px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s ease;
+    }
+
+    .filter:hover,
+    .filter.active {
+    background: #ff204e;
+    color: #fff;
+    }
+
+    #todo-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    }
+
+    .todo-item {
+    background: rgba(255, 255, 255, 0.07);
+    padding: 14px 18px;
+    border-radius: 14px;
+    margin-bottom: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-left: 5px solid #ff204e;
+    transition: 0.2s ease;
+    }
+
+    .todo-item.completed {
+    text-decoration: line-through;
+    opacity: 0.6;
+    }
+
+    .todo-actions {
+    display: flex;
+    gap: 10px;
+    }
+
+    .todo-actions i {
+    cursor: pointer;
+    font-size: 16px;
+    transition: 0.3s ease;
+    }
+
+    .todo-actions .fa-trash:hover {
+    color: #ff204e;
+    }
+
+    .todo-actions .fa-pen:hover {
+    color: #ffc107;
+    }
+
+    .todo-actions .fa-check:hover {
+    color: #28a745;
+    }
+
+    .todo-progress {
+    margin-bottom: 25px;
+    }
+
+    .todo-progress h3 {
+    font-size: 16px;
+    color: #ff204e;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    text-shadow: 0 0 10px #ff204e55;
+    }
+
+    #task-progress-bar {
+    width: 100%;
+    height: 14px;
+    border-radius: 10px;
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.1);
+    box-shadow: inset 0 0 8px #ff204e66;
+    }
+
+    #task-progress-bar::-webkit-progress-value {
+    background: linear-gradient(135deg, #ff204e, #a0153e);
+    border-radius: 10px;
+    }
+
+    #task-progress-bar::-webkit-progress-bar {
+    background-color: #ffffff1a;
+    }
+
+
+  </style>
+</head>
+<body>
+
+  <div class="todo-container">
+    <h1><i class="fas fa-list-check"></i> PlanMate To-Do</h1>
+
+    <!-- Input Area -->
+    <div class="todo-input-area">
+      <input type="text" id="todo-input" placeholder="What do you want to achieve?" />
+      <button id="add-btn"><i class="fas fa-plus"></i></button>
+    </div>
+
+    <!-- Filter Buttons -->
+    <div class="todo-filters">
+      <button class="filter active" data-filter="all"><i class="fas fa-border-all"></i> All</button>
+      <button class="filter" data-filter="active"><i class="fas fa-circle"></i> Active</button>
+      <button class="filter" data-filter="completed"><i class="fas fa-check-circle"></i> Completed</button>
+    </div>
+
+    <!-- Progress Area -->
+    <div class="todo-progress">
+    <h3><i class="fas fa-bolt"></i> Progress: <span id="task-progress-text">0 of 0 Completed</span></h3>
+    <progress id="task-progress-bar" value="0" max="0"></progress>
+    </div>
+
+    <!-- Task List -->
+    <ul id="todo-list"></ul>
+  </div>
+  <script src="todo.js"></script>
+</body>
+</html>

@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>📨 PlanMate | Group Study</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    body {
+      margin: 0; padding: 30px;
+      font-family: 'Segoe UI', sans-serif;
+      background: radial-gradient(circle at top left, #0f0c29, #302b63, #24243e);
+      color: #fff;
+    }
+    h1 {
+      text-align: center;
+      color: #00f0ff;
+      text-shadow: 0 0 12px #00f0ff, 0 0 20px #ff00cc;
+    }
+    .section {
+      background: rgba(20,20,30,0.7);
+      margin: 20px auto;
+      max-width: 600px;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 0 15px #00f0ff66;
+    }
+    .section-title {
+      font-size: 1.4rem;
+      margin-bottom: 15px;
+      color: #ff66aa;
+      text-shadow: 0 0 8px #ff66aa;
+    }
+    input[type=email], input[type=text] {
+      width: calc(100% - 130px);
+      padding: 10px;
+      border: none;
+      border-radius: 8px;
+      margin-right: 10px;
+      background: rgba(255,255,255,0.1);
+      color: #fff;
+    }
+    .neon-btn {
+      padding: 10px 16px;
+      border: none;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #00f0ff, #ff00cc);
+      color: #000;
+      font-weight: 600;
+      box-shadow: 0 0 10px #ff66aa;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+    .neon-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 15px #ff66aa;
+    }
+    ul { list-style: none; padding: 0; }
+    li {
+      background: rgba(0,0,0,0.3);
+      border-radius: 6px;
+      padding: 8px 12px;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .delete-btn {
+      background: transparent;
+      border: none;
+      color: #ff3333;
+      cursor: pointer;
+      font-size: 1.1rem;
+    }
+
+        .container {
+      max-width: 600px;
+      width: 100%;
+      background-color: #0c0c2d;
+      border-radius: 20px;
+      padding: 30px;
+      box-shadow: 0 0 20px #00f7ff88;
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 28px;
+      color: #00f7ff;
+      margin-bottom: 30px;
+      text-shadow: 0 0 10px #00f7ff;
+    }
+
+    .section {
+      margin-bottom: 25px;
+      background: #1c1c3c;
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 0 10px #ff00ff33;
+    }
+
+    .section h2 {
+      font-size: 18px;
+      color: #ff00cc;
+      margin-bottom: 15px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-shadow: 0 0 5px #ff00ccaa;
+    }
+
+    input[type="email"], input[type="text"] {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 10px;
+      border: none;
+      border-radius: 8px;
+      background-color: #2c2c44;
+      color: #fff;
+      font-size: 14px;
+      outline: none;
+    }
+
+    button {
+      padding: 10px 20px;
+      background: linear-gradient(135deg, #00f7ff, #ff00cc);
+      border: none;
+      color: white;
+      font-weight: bold;
+      font-size: 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      box-shadow: 0 0 15px #ff00cc77;
+      transition: 0.3s ease;
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 20px #ff00ccaa;
+    }
+
+    ul {
+      list-style: none;
+      padding-left: 20px;
+      margin-top: 10px;
+    }
+
+    ul li {
+      margin-bottom: 6px;
+      color: #ccc;
+    }
+
+  </style>
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+</head>
+<body>
+  <h1>📚 Group Study Hub</h1>
+
+  <div class="section">
+    <div class="section-title">Invite a Friend</div>
+    <input type="email" id="inviteEmail" placeholder="friend@example.com" />
+    <button class="neon-btn" onclick="sendInvite()">
+      <i class="fas fa-paper-plane"></i> Send Invite
+    </button>
+  </div>
+
+  <div class="section">
+    <div class="section-title">👥 Invited Friends</div>
+    <ul id="friendList"></ul>
+  </div>
+
+  <div class="section">
+    <div class="section-title">📂 Shared Materials</div>
+    <input type="text" id="materialInput" placeholder="e.g. https://example.com or Topic Notes" />
+    <button class="neon-btn" onclick="addMaterial()">
+      <i class="fas fa-link"></i> Share
+    </button>
+    <ul id="materialList"></ul>
+  </div>
+
+  <script>
+    // Initialization
+    window.addEventListener('DOMContentLoaded', () => {
+      updateFriendList();
+      updateMaterialList();
+    });
+
+    (function(){
+        emailjs.init("5sQW1GUFIZ7OxwqYY"); // Your Public Key
+    })();
+
+    function sendInvite() {
+        const emailInput = document.getElementById('inviteEmail');
+        const email = emailInput.value.trim();
+        if (!email || !email.includes('@')) {
+        return alert('Please enter a valid email address.');
+        }
+
+        let friends = JSON.parse(localStorage.getItem('studyFriends') || '[]');
+        if (!friends.includes(email)) {
+        friends.push(email);
+        localStorage.setItem('studyFriends', JSON.stringify(friends));
+        updateFriendList();
+        }
+
+        const templateParams = {
+        from_name: "Beniel (PlanMate)",
+        to_email: email,
+        };
+
+        emailjs.send('service_49mw13t', 'template_fz6ffc2', templateParams)
+        .then(() => {
+            alert('✅ Invitation sent to ' + email + '!');
+            emailInput.value = '';
+        })
+        .catch((error) => {
+            console.error('EmailJS error:', error);
+            alert('❌ Failed to send email. Check console for error.');
+        });
+    }
+
+
+    function updateFriendList() {
+      const list = document.getElementById('friendList');
+      let friends = JSON.parse(localStorage.getItem('studyFriends') || '[]');
+      list.innerHTML = '';
+      friends.forEach((friend, i) => {
+        const li = document.createElement('li');
+        li.textContent = friend;
+        const del = document.createElement('button');
+        del.innerHTML = '<i class="fas fa-trash"></i>';
+        del.className = 'delete-btn';
+        del.onclick = () => {
+          friends.splice(i,1);
+          localStorage.setItem('studyFriends', JSON.stringify(friends));
+          updateFriendList();
+        };
+        li.appendChild(del);
+        list.appendChild(li);
+      });
+    }
+
+    function addMaterial() {
+    const input = document.getElementById('materialInput');
+    const material = input.value.trim();
+    if (!material) return alert('Please enter a URL or note to share.');
+
+    // 1. Save locally
+    let materials = JSON.parse(localStorage.getItem('studyMaterials') || '[]');
+    materials.push(material);
+    localStorage.setItem('studyMaterials', JSON.stringify(materials));
+    input.value = '';
+    updateMaterialList();
+
+    // 2. Send email to all friends
+    const friends = JSON.parse(localStorage.getItem('studyFriends') || '[]');
+    if (friends.length === 0) return;
+
+    friends.forEach((email) => {
+        const params = {
+        from_name: "Beniel (PlanMate)",
+        to_email: email,
+        material_link: material  // Make sure this matches template variable
+        };
+
+        emailjs.send('service_49mw13t', 'template_m53bis4', params)
+        .then(() => {
+            console.log(`✅ Material sent to ${email}`);
+        })
+        .catch((err) => {
+            console.error(`❌ Failed to send to ${email}:`, err);
+        });
+    });
+    }
+
+
+    function updateMaterialList() {
+      const list = document.getElementById('materialList');
+      let materials = JSON.parse(localStorage.getItem('studyMaterials') || '[]');
+      list.innerHTML = '';
+      materials.forEach((item, i) => {
+        const li = document.createElement('li');
+        if (item.match(/^https?:\/\//i)) {
+          const a = document.createElement('a');
+          a.href = item; a.target = '_blank';
+          a.textContent = item;
+          a.style.color = '#00ffff';
+          li.appendChild(a);
+        } else {
+          li.textContent = item;
+        }
+        const del = document.createElement('button');
+        del.innerHTML = '<i class="fas fa-trash"></i>';
+        del.className = 'delete-btn';
+        del.onclick = () => {
+          materials.splice(i,1);
+          localStorage.setItem('studyMaterials', JSON.stringify(materials));
+          updateMaterialList();
+        };
+        li.appendChild(del);
+        list.appendChild(li);
+      });
+    }
+  </script>
+</body>
+</html>

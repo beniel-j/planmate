@@ -1,0 +1,236 @@
+/* Gradient Background with motion stars */
+body {
+  margin: 0;
+  padding: 0;
+  background: linear-gradient(135deg, #00224D, #5D0E41);
+  font-family: 'Segoe UI', sans-serif;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  color: #fff;
+}
+
+.stars {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: url('https://raw.githubusercontent.com/beniel-j/PlanMate/main/assets/stars.svg') repeat;
+  animation: starsMove 100s linear infinite;
+  z-index: 0;
+  opacity: 0.3;
+}
+
+@keyframes starsMove {
+  0% { background-position: 0 0; }
+  100% { background-position: 10000px 10000px; }
+}
+
+.welcome-card {
+  z-index: 1;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 20px;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 0 25px rgba(0, 0, 0, 0.4);
+  padding: 50px;
+  width: 400px;
+  text-align: center;
+  animation: popIn 1s ease forwards;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+@keyframes popIn {
+  0% {
+    transform: scale(0.8);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.planmate-title {
+  font-size: 38px;
+  font-weight: bold;
+  color: #ff204e;
+  text-shadow: 0 0 15px #ff204e80;
+  animation: glow 2s ease-in-out infinite alternate;
+}
+
+@keyframes glow {
+  from {
+    text-shadow: 0 0 10px #ff204e55;
+  }
+  to {
+    text-shadow: 0 0 25px #ff204eaa;
+  }
+}
+
+.subtitle {
+  font-size: 16px;
+  margin: 10px 0 30px;
+  color: #ddd;
+  opacity: 0.8;
+}
+
+/* Neon Buttons */
+.neon-btn {
+  display: inline-block;
+  margin: 0 10px;
+  padding: 12px 25px;
+  border: 2px solid #ff204e;
+  color: #ff204e;
+  font-weight: bold;
+  text-decoration: none;
+  border-radius: 12px;
+  transition: all 0.3s ease-in-out;
+  position: relative;
+  z-index: 1;
+}
+
+.neon-btn:hover {
+  background: #ff204e;
+  color: white;
+  box-shadow: 0 0 15px #ff204eaa;
+  transform: translateY(-2px);
+}
+
+.input-group {
+  position: relative;
+  display: flex;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.1);
+  padding: 12px;
+  border-radius: 10px;
+  transition: all 0.3s ease;
+  box-shadow: inset 0 0 6px #00000033;
+}
+
+.input-group i {
+  color: #ff204e;
+  margin-right: 10px;
+  font-size: 18px;
+}
+
+.input-group input {
+  background: transparent;
+  border: none;
+  color: white;
+  font-size: 14px;
+  flex: 1;
+  outline: none;
+}
+
+.input-group:hover {
+  box-shadow: 0 0 12px #ff204e55;
+}
+
+/* Auth Button Enhancements */
+.auth-container {
+  z-index: 1;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 20px;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 0 25px rgba(0, 0, 0, 0.4);
+  padding: 50px 40px;
+  width: 400px;
+  text-align: center;
+  animation: popIn 1s ease forwards;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.auth-form .input-group {
+  display: flex;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.1);
+  padding: 14px 16px;
+  border-radius: 14px;
+  margin: 15px 0;
+  transition: box-shadow 0.3s ease;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.input-group i {
+  color: #ff204e;
+  font-size: 16px;
+  margin-right: 12px;
+}
+
+.input-group input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  color: #fff;
+  font-size: 15px;
+  outline: none;
+}
+
+.input-group:hover {
+  box-shadow: 0 0 15px #ff204e88;
+}
+
+.auth-form button {
+  background: linear-gradient(135deg, #ff204e, #a0153e);
+  color: white;
+  font-weight: bold;
+  border: none;
+  padding: 14px 20px;
+  font-size: 15px;
+  border-radius: 12px;
+  cursor: pointer;
+  width: 100%;
+  margin-top: 20px;
+  box-shadow: 0 0 15px #ff204e99;
+  transition: all 0.3s ease;
+  letter-spacing: 1px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+}
+
+.auth-form button:hover {
+  background: #ff204e;
+  box-shadow: 0 0 25px #ff204eaa;
+  transform: scale(1.03);
+}
+
+.auth-form input::placeholder {
+  color: #ccc;
+  font-style: italic;
+  transition: all 0.3s ease;
+}
+
+.auth-form input:focus::placeholder {
+  opacity: 0.5;
+  letter-spacing: 1px;
+}
+
+:root {
+  --accent-color: #00ffcc;
+  --bg-color: #0f0c29;
+  --text-color: #ffffff;
+}
+
+body {
+  background: linear-gradient(135deg, var(--bg-color), #302b63, #24243e);
+  color: var(--text-color);
+  font-family: 'Segoe UI', sans-serif;
+  transition: all 0.4s ease;
+}
+
+.bubble {
+  position: absolute;
+  border-radius: 50%;
+  background: var(--accent-color);
+  opacity: 0.3;
+  animation: float 10s infinite ease-in-out;
+}
+
+@keyframes float {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-80px); }
+  100% { transform: translateY(0); }
+}
